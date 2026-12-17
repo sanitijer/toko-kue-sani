@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Form Pemesanan{% endblock %}
+{% block content %}
+<h2>Form Pemesanan</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card scroll">
+    <h3 style="margin-top:0">1. Pilih kue</h3>
+    <table>
+      <tr><th>Kue</th><th>Harga</th><th>Jumlah</th></tr>
+      {% for c in cakes %}
+      <tr><td><b>{{ c.name }}</b><br><small>{{ c.description }}</small></td><td>{{ c.price|rp }}</td>
+          <td><input type="number" name="qty_{{ c.id }}" min="0" max="50" value="{{ f.get('qty_' ~ c.id, 0) }}"></td></tr>
+      {% else %}<tr><td colspan="3">Belum ada kue tersedia.</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">2. Data pengiriman</h3>
+    <label>Nama penerima</label><input name="recipient" value="{{ f.get('recipient','') }}" required maxlength="100">
+    <label>No. telepon</label><input name="phone" value="{{ f.get('phone','') }}" required maxlength="20" placeholder="08xxxxxxxxxx">
+    <label>Alamat lengkap</label><textarea name="address" rows="3" required maxlength="300">{{ f.get('address','') }}</textarea>
+    <label>Catatan (opsional, mis. tulisan di kue)</label><input name="note" value="{{ f.get('note','') }}" maxlength="200">
+    <p><button type="submit">Kirim Pesanan</button></p>
+    <small>Total dihitung otomatis oleh sistem berdasarkan harga terbaru.</small>
+  </div>
+</form>
+{% endblock %}

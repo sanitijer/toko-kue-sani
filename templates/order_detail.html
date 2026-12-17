@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row"><h2>Pesanan #{{ o.id }}</h2><span class="tag {{ o.status }}">{{ STATUS_LABEL[o.status] }}</span></div>
+
+<div class="card">
+  {% if o.status == 'dibatalkan' %}
+    <b>Pesanan dibatalkan.</b>
+  {% else %}
+  <div class="steps">
+    {% for s in STEPS %}<div class="step {{ 'done' if s in reached else '' }}">{{ STATUS_LABEL[s] }}{% if s in reached %}<br><small>{{ reached[s] }}</small>{% endif %}</div>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if g.user.role == 'user' and o.status == 'dikirim' %}
+  <form method="post" action="{{ url_for('order_receive', order_id=o.id) }}" style="margin-top:14px">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="ok" type="submit">✔ Pesanan sudah saya terima</button>
+  </form>
+  {% endif %}
+
+  {% if g.user.role == 'admin' and next_admin %}
+  <form method="post" action="{{ url_for('admin_set_status', order_id=o.id) }}" style="margin-top:14px">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for s in next_admin %}
+      <button type="submit" name="status" value="{{ s }}" class="{{ 'danger' if s == 'dibatalkan' else '' }}">{{ STATUS_LABEL[s] }}</button>
+    {% endfor %}
+  </form>
+  {% elif g.user.role == 'admin' and o.status == 'dikirim' %}
+    <p><small>Menunggu konfirmasi penerimaan dari pelanggan.</small></p>
+  {% endif %}
+</div>
+
+<div class="card scroll"><table>
+  <tr><th>Kue</th><th>Harga</th><th>Jml</th><th>Subtotal</th></tr>
+  {% for i in items %}<tr><td>{{ i.cake_name }}</td><td>{{ i.price|rp }}</td><td>{{ i.qty }}</td><td>{{ (i.price * i.qty)|rp }}</td></tr>{% endfor %}
+  <tr><th colspan="3">Total</th><th>{{ o.total|rp }}</th></tr>
+</table></div>
+
+<div class="card">
+  <b>Pengiriman</b><br>
+  {{ o.recipient }} · {{ o.phone }}<br>{{ o.address }}
+  {% if o.note %}<br><small>Catatan: {{ o.note }}</small>{% endif %}
+  {% if g.user.role == 'admin' %}<br><small>Pemesan: {{ o.username }}</small>{% endif %}
+</div>
+{% endblock %}

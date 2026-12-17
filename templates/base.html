@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>{% block title %}Toko Kue Sani{% endblock %}</title>
+
+<style>
+:root {
+    --bg: #fff8f3;
+    --card: #ffffff;
+    --text: #493b3b;
+    --muted: #8a7468;
+    --accent: #bd858c;
+    --line: #f0dddd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: #f2d5d5;
+    padding: 24px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    color: #704c50;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #8a6669;
+}
+
+nav {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 7%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #76575a;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+nav .sp {
+    flex: 1;
+}
+
+main {
+    max-width: 1100px;
+    width: 90%;
+    min-height: 65vh;
+    margin: 30px auto;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+.badge {
+    display: inline-block;
+    background: #f9eeee;
+    color: #76575a;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+th {
+    background: #f9eeee;
+    color: #76575a;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e8caca;
+    border-radius: 7px;
+    font: inherit;
+}
+
+button, .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button:hover, .btn:hover {
+    background: #a96e77;
+}
+
+button.danger {
+    background: #b91c1c;
+}
+
+button.link {
+    background: none;
+    color: #76575a;
+    padding: 0;
+}
+
+form.inline {
+    display: inline;
+}
+
+.flash {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 7px;
+}
+
+.flash.success,
+.flash.ok {
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.flash.error,
+.flash.danger {
+    background: #fee2e2;
+    color: #7f1d1d;
+}
+
+.flash.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.role-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 18px;
+    padding: 13px;
+    background: #fff5f3;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.price {
+    color: #b46f79;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+footer {
+    background: #f2d5d5;
+    padding: 20px;
+    text-align: center;
+    color: #76575a;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    nav {
+        gap: 12px;
+    }
+
+    main {
+        width: 94%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Toko Kue Sani</h1>
+    <p>Freshly Baked, Made with Love</p>
+</header>
+
+<nav>
+
+{% if g.user %}
+
+    <a href="{{ url_for('dashboard') }}">
+        Dashboard
+    </a>
+
+    {% if g.user["role"] == "admin" %}
+
+        <a href="{{ url_for('admin_cakes') }}">
+            Kelola Produk
+        </a>
+
+        <a href="{{ url_for('admin_orders') }}">
+            Kelola Pesanan
+        </a>
+
+        <a href="{{ url_for('admin_users') }}">
+            Pengguna & Audit
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('products') }}">
+            Katalog Kue
+        </a>
+
+        <a href="{{ url_for('order_new') }}">
+            Buat Pesanan
+        </a>
+
+        <a href="{{ url_for('my_orders') }}">
+            Riwayat Pesanan
+        </a>
+
+    {% endif %}
+
+    <span class="sp"></span>
+
+    <span class="badge">
+        {{ g.user["username"] }} ({{ g.user["role"]|upper }})
+    </span>
+
+    <form class="inline"
+          method="post"
+          action="{{ url_for('logout') }}">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <button class="link" type="submit">
+            Logout
+        </button>
+
+    </form>
+
+{% else %}
+
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('register') }}">Registrasi</a>
+
+{% endif %}
+
+</nav>
+
+<main>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% for category, message in messages %}
+
+        <div class="flash {{ category }}">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+</main>
+
+<footer>
+    © 2026 Toko Kue Sani. All Rights Reserved.
+</footer>
+
+</body>
+</html>

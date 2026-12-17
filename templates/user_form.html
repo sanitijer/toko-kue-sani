@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ mode }} Pengguna | Toko Kue Sani{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width:500px;margin:auto">
+
+    <h2>{{ mode }} Pengguna</h2>
+
+    <form method="post">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <label>Username</label>
+
+        <input
+            type="text"
+            name="username"
+            value="{{ user.username if user else '' }}"
+            minlength="3"
+            maxlength="30"
+            pattern="[A-Za-z0-9_]{3,30}"
+            placeholder="Masukkan username"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            minlength="8"
+            maxlength="128"
+            {% if mode == 'Tambah' %}required{% endif %}
+            placeholder="Minimal 8 karakter"
+        >
+
+        {% if mode == 'Edit' %}
+        <small class="field-help">
+            Kosongkan password jika tidak ingin menggantinya.
+        </small>
+        {% endif %}
+
+        <div class="role-info">
+            <strong>Role: USER</strong>
+            <span>
+                Pengguna hanya memiliki hak akses Read Only.
+                Role tidak dapat diubah melalui formulir ini.
+            </span>
+        </div>
+
+        <p>
+            <button type="submit">
+                Simpan
+            </button>
+
+            <a class="btn" href="{{ url_for('admin') }}">
+                Kembali
+            </a>
+        </p>
+
+    </form>
+
+</div>
+
+{% endblock %}

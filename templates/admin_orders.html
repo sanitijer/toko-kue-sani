@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Semua Pesanan</h2>
+<p>
+  <a href="{{ url_for('admin_orders') }}">Semua</a>
+  {% for k in ['menunggu','diproses','dikirim','diterima','dibatalkan'] %} · <a href="{{ url_for('admin_orders', status=k) }}">{{ k|capitalize }}</a>{% endfor %}
+</p>
+<div class="card scroll"><table>
+  <tr><th>No</th><th>Pemesan</th><th>Penerima</th><th>Total</th><th>Status</th><th></th></tr>
+  {% for o in orders %}
+  <tr><td>#{{ o.id }}</td><td>{{ o.username }}</td><td>{{ o.recipient }}</td><td>{{ o.total|rp }}</td>
+      <td><span class="tag {{ o.status }}">{{ STATUS_LABEL[o.status] }}</span></td>
+      <td><a href="{{ url_for('order_detail', order_id=o.id) }}">Kelola</a></td></tr>
+  {% else %}<tr><td colspan="6">Tidak ada pesanan.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

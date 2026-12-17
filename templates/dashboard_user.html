@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Katalog Kue | Toko Kue Sani{% endblock %}
+
+{% block content %}
+
+<h2>Katalog Kue</h2>
+
+<p>
+    Selamat datang, {{ g.user.username }}.
+    Berikut produk yang tersedia di Toko Kue Sani.
+</p>
+
+<div class="grid">
+
+    {% for product in products %}
+
+    <div class="card">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.description }}</p>
+
+        <p class="price">
+            {{ product.price|rp }}
+        </p>
+
+        <span class="badge">Tersedia</span>
+
+    </div>
+
+    {% else %}
+
+    <div class="card">
+        Belum ada produk tersedia.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="role-info">
+    <strong>Hak Akses User: READ ONLY</strong>
+    <span>
+        User hanya dapat melihat katalog, nama produk,
+        deskripsi, dan harga. Pengelolaan produk hanya
+        dapat dilakukan oleh Admin.
+    </span>
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Kelola Produk | Toko Kue Sani{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <h2>Kelola Produk Kue</h2>
+
+    <a class="btn" href="{{ url_for('cake_new') }}">
+        + Tambah Produk
+    </a>
+</div>
+
+<div class="card" style="overflow-x:auto">
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Nama Produk</th>
+            <th>Deskripsi</th>
+            <th>Harga</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for cake in cakes %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ cake.name }}</td>
+            <td>{{ cake.description }}</td>
+            <td>{{ cake.price|rp }}</td>
+            <td>
+                <a href="{{ url_for('cake_edit', cake_id=cake.id) }}">
+                    Edit
+                </a>
+
+                <form
+                    method="post"
+                    action="{{ url_for('cake_delete', cake_id=cake.id) }}"
+                    style="display:inline"
+                    onsubmit="return confirm('Yakin ingin menghapus produk ini?')"
+                >
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <button class="danger" type="submit">
+                        Hapus
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">Belum ada produk.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

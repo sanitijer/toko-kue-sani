@@ -1,0 +1,24 @@
+# Secret dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# File lokal / artefak Python
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite*
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+
+# Tidak diperlukan di dalam image runtime
+tests/
+docs/
+screenshots/
+README.md
+Dockerfile
+docker-compose.yml

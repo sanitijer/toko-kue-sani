@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Katalog Kue | Toko Kue Sani{% endblock %}
+{% block content %}
+<h2>Katalog Kue</h2>
+<p>Pilih kue yang ingin dipesan.</p>
+<div class="grid">
+{% for cake in cakes %}
+<div class="card"><h3>{{ cake.name }}</h3><p>{{ cake.description }}</p><p class="price">{{ cake.price|rp }}</p><span class="badge">Tersedia</span>{% if g.user["role"] == "user" %}<p><a class="btn" href="{{ url_for('order_new') }}">Pesan Sekarang</a></p>{% endif %}</div>
+{% else %}<div class="card">Belum ada produk tersedia.</div>{% endfor %}
+</div>
+{% endblock %}

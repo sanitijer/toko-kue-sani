@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Kelola Pesanan #{{ order.id }}{% endblock %}
+{% block content %}
+<h2>Kelola Pesanan #{{ order.id }}</h2>
+<div class="card"><p><b>Pemesan:</b> {{ order.username }}</p><p><b>Status saat ini:</b> {{ order.status }}</p><p><b>Total:</b> {{ order.total|rp }}</p><p><b>Catatan:</b> {{ order.note or '-' }}</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Ubah status</label><select name="status" required><option value="Menunggu">Menunggu</option><option value="Diproses">Diproses</option><option value="Selesai">Selesai</option><option value="Dibatalkan">Dibatalkan</option></select><button type="submit">Simpan Status</button></form></div>
+<div class="card scroll"><table><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th></tr>{% for item in items %}<tr><td>{{ item.cake_name }}</td><td>{{ item.price|rp }}</td><td>{{ item.quantity }}</td><td>{{ item.subtotal|rp }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Riwayat Status</h3>{% for h in history %}<p>{{ h.status }} — {{ h.created_at|datetime }} ({{ h.username or 'Sistem' }})</p>{% endfor %}</div>
+<a class="btn" href="{{ url_for('admin_orders') }}">Kembali</a>
+{% endblock %}

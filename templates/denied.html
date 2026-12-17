@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+
+{% block title %}Akses Ditolak | Toko Kue Sani{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:600px;margin:auto;text-align:center">
+    <h2>{{ msg or '403 - ACCESS DENIED' }}</h2>
+
+    <p>
+        Maaf, akun kamu tidak memiliki izin untuk mengakses halaman ini.
+    </p>
+
+    {% if g.user %}
+        <a class="btn" href="{{ url_for('dashboard') }}">
+            Kembali ke Dashboard
+        </a>
+    {% else %}
+        <a class="btn" href="{{ url_for('login') }}">
+            Login
+        </a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pengguna & Audit | Toko Kue Sani{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    <h2>Kelola Pengguna</h2>
+
+    <a class="btn" href="{{ url_for('user_new') }}">
+        + Tambah Pengguna
+    </a>
+</div>
+
+<div class="card scroll">
+
+    <h3>Data Pengguna</h3>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>
+                <span class="badge">
+                    {{ u.role|upper }}
+                </span>
+            </td>
+
+            <td>
+                {% if u.role == 'user' %}
+
+                    <a class="btn"
+                       href="{{ url_for('user_edit', user_id=u.id) }}">
+                        Edit
+                    </a>
+
+                    <form
+                        class="inline"
+                        method="post"
+                        action="{{ url_for('user_delete', user_id=u.id) }}"
+                        onsubmit="return confirm('Yakin ingin menghapus akun ini?')"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button class="danger" type="submit">
+                            Hapus
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <span class="badge">
+                        Administrator
+                    </span>
+
+                {% endif %}
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="4">
+                Belum ada pengguna.
+            </td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+</div>
+
+<div class="card scroll">
+
+    <h3>Audit Log</h3>
+
+    <table>
+        <tr>
+            <th>Waktu (UTC)</th>
+            <th>Username</th>
+            <th>Aktivitas</th>
+            <th>Detail</th>
+            <th>IP</th>
+        </tr>
+
+        {% for l in logs %}
+        <tr>
+            <td>{{ l.ts }}</td>
+            <td>{{ l.username or '-' }}</td>
+            <td>{{ l.event }}</td>
+            <td>{{ l.detail or '-' }}</td>
+            <td>{{ l.ip or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endblock %}

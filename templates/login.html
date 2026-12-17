@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | Toko Kue Sani{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-brand">Toko Kue Sani</div>
+
+        <h2>Selamat Datang</h2>
+        <p style="text-align:center">
+            Silakan login untuk melanjutkan.
+        </p>
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                required
+                minlength="3"
+                maxlength="30"
+                autocomplete="username"
+                placeholder="Masukkan username"
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                required
+                maxlength="128"
+                autocomplete="current-password"
+                placeholder="Masukkan password"
+            >
+
+            <button class="auth-submit" type="submit">
+                LOGIN
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            Belum punya akun?
+            <a href="{{ url_for('register') }}">Daftar di sini</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

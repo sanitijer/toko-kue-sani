@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin | Toko Kue Sani{% endblock %}
+
+{% block content %}
+<h2>Dashboard Admin</h2>
+
+<p>
+    Selamat datang, {{ g.user.username }}.
+    Kelola data produk dan pengguna melalui dashboard ini.
+</p>
+
+<div class="grid">
+    <div class="card">
+        <h3>Total Produk</h3>
+        <h1>{{ total_products }}</h1>
+        <a class="btn" href="{{ url_for('admin_cakes') }}">
+            Kelola Produk
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Total User</h3>
+        <h1>{{ total_users }}</h1>
+        <a class="btn" href="{{ url_for('admin') }}">
+            Lihat Pengguna
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Hak Akses Admin</h3>
+    <p>Admin memiliki hak akses penuh untuk mengelola produk:</p>
+    <ul>
+        <li>Create: menambahkan produk.</li>
+        <li>Read: melihat data produk.</li>
+        <li>Update: mengubah data produk.</li>
+        <li>Delete: menghapus produk.</li>
+    </ul>
+</div>
+{% endblock %}

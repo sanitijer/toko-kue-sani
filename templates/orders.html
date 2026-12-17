@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pesanan Saya</h2>
+<div class="card scroll"><table>
+  <tr><th>No</th><th>Tanggal (UTC)</th><th>Total</th><th>Status</th><th></th></tr>
+  {% for o in orders %}
+  <tr><td>#{{ o.id }}</td><td>{{ o.created_at }}</td><td>{{ o.total|rp }}</td>
+      <td><span class="tag {{ o.status }}">{{ STATUS_LABEL[o.status] }}</span></td>
+      <td><a href="{{ url_for('order_detail', order_id=o.id) }}">Lacak</a></td></tr>
+  {% else %}<tr><td colspan="5">Belum ada pesanan.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

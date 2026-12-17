@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registrasi | Toko Kue Sani{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-brand">Toko Kue Sani</div>
+
+        <h2>Buat Akun User</h2>
+        <p style="text-align:center">
+            Daftar untuk melihat katalog produk kami.
+        </p>
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                required
+                minlength="3"
+                maxlength="30"
+                pattern="[A-Za-z0-9_]{3,30}"
+                placeholder="Masukkan username"
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                required
+                minlength="8"
+                maxlength="128"
+                placeholder="Minimal 8 karakter"
+            >
+
+            <label>Konfirmasi Password</label>
+            <input
+                type="password"
+                name="password2"
+                required
+                maxlength="128"
+                placeholder="Ulangi password"
+            >
+
+            <button class="auth-submit" type="submit">
+                DAFTAR
+            </button>
+        </form>
+
+        <div class="role-info">
+            <strong>Informasi Role</strong><br>
+            Akun yang didaftarkan otomatis mendapatkan role USER.
+            User hanya memiliki izin untuk melihat katalog produk.
+        </div>
+
+        <p class="auth-switch">
+            Sudah punya akun?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ mode }} Produk | Toko Kue Sani{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:550px;margin:auto">
+    <h2>{{ mode }} Produk Kue</h2>
+
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Nama Produk</label>
+        <input
+            type="text"
+            name="name"
+            value="{{ c.name or '' }}"
+            required
+            maxlength="100"
+            placeholder="Contoh: Brownies Coklat"
+        >
+
+        <label>Deskripsi Produk</label>
+        <textarea
+            name="description"
+            rows="4"
+            maxlength="200"
+            placeholder="Deskripsi produk"
+        >{{ c.description or '' }}</textarea>
+
+        <label>Harga Produk</label>
+        <input
+            type="number"
+            name="price"
+            min="1000"
+            max="10000000"
+            value="{{ c.price or '' }}"
+            required
+            placeholder="Masukkan harga"
+        >
+
+        <br><br>
+
+        <button type="submit">Simpan Produk</button>
+
+        <a href="{{ url_for('admin_cakes') }}">
+            Batal
+        </a>
+    </form>
+</div>
+{% endblock %}
